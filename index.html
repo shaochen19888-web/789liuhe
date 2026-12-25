@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>liuhe789导航 - liuhe789.com</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --font-rounded: "SF Pro Rounded", "ui-rounded", "Hiragino Maru Gothic ProN", "Yuanti SC", "Varela Round", "PingFang SC", "Noto Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            font-family: var(--font-rounded);
+            background-color: #f3f5f8;
+            color: #333333;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            letter-spacing: 0.015em;
+        }
+
+        .brand-title {
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-shadow: 0 2px 6px rgba(0, 51, 153, 0.18);
+        }
+
+        .header-gradient {
+            background: linear-gradient(180deg, #4285f4 0%, #5a9bf8 100%);
+        }
+
+        .share-poster-bg {
+            background: linear-gradient(180deg, #ffe29a 0%, #ffbe6b 34%, #ff6b2b 100%);
+        }
+
+        .portal-pill-btn {
+            background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 65%, #e8f1ff 100%);
+            border: 1px solid #8ab4f8;
+            box-shadow: 0 2px 5px rgba(66, 133, 244, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            color: #0b4dff;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+            transition: all 0.18s ease-in-out;
+        }
+
+        .portal-pill-btn:hover {
+            background: linear-gradient(180deg, #f8fbff 0%, #e4efff 100%);
+            border-color: #4285f4;
+            box-shadow: 0 4px 10px rgba(66, 133, 244, 0.25);
+            transform: translateY(-1px);
+        }
+
+        .portal-pill-btn:active {
+            transform: translateY(0);
+            box-shadow: inset 0 2px 4px rgba(0, 51, 255, 0.15);
+        }
+
+        .brand-app-icon {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .brand-item:hover .brand-app-icon {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        .search-highlight {
+            background-color: #fff3cd !important;
+            border-radius: 8px;
+            box-shadow: 0 0 0 2px #f59e0b;
+            transition: all 0.25s ease;
+        }
+
+        .filter-hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center">
+
+    <div class="w-full max-w-[780px] bg-white shadow-sm min-h-screen flex flex-col border-x border-gray-200/80 relative">
+
+        <!-- 1. 顶部蓝色渐变品牌栏、TG客服/分享入口与搜索栏 -->
+        <header class="header-gradient px-3 pt-4 pb-3.5 sm:px-5 sm:pt-5 sm:pb-4">
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+                <button type="button" id="openShareHeaderBtn"
+                        class="inline-flex items-center gap-1 bg-white/95 hover:bg-white text-[#1d6fe8] text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full shadow-sm transition shrink-0 cursor-pointer">
+                    <span>分享</span>
+                </button>
+                <a href="#top" data-internal-home="true"
+                   class="brand-title text-white text-[22px] sm:text-[27px] hover:opacity-95 text-center flex-1">
+                    liuhe789导航
+                </a>
+                <a href="https://t.me/ws5986789" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 bg-white/95 hover:bg-white text-[#1d6fe8] text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-full shadow-sm transition shrink-0">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                    </svg>
+                    <span>TG客服</span>
+                </a>
+            </div>
+
+            <form id="searchForm" class="flex items-stretch w-full bg-white rounded-full overflow-hidden shadow-sm border border-blue-400/40">
+                <div class="flex items-center pl-4 pr-2 text-gray-400 select-none">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7.5"></circle>
+                        <path stroke-linecap="round" d="M20 20l-3.8-3.8"></path>
+                    </svg>
+                </div>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="搜索关键词（按 / 聚焦，Esc 清除）"
+                    autocomplete="off"
+                    class="w-full py-2 sm:py-2.5 text-[14px] sm:text-[15px] font-medium text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent"
+                >
+                <button type="button" id="clearSearchBtn" title="清空搜索"
+                        class="hidden px-2.5 text-gray-400 hover:text-gray-600 text-sm focus:outline-none cursor-pointer">
+                    ✕
+                </button>
+                <button type="submit"
+                        class="bg-[#f2f4f7] hover:bg-[#e5e9f0] active:bg-[#dce1ea] text-[#333333] font-semibold text-[14px] sm:text-[15px] px-5 sm:px-6 border-l border-gray-200/80 whitespace-nowrap transition-colors cursor-pointer">
+                    搜 索
+                </button>
+            </form>
+
+            <div id="filterStatusBar" class="hidden mt-2.5 bg-white/95 text-gray-700 text-xs px-3.5 py-1.5 rounded-full flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <span id="filterStatusText" class="font-medium">已为您高亮匹配网站</span>
+                <div class="flex items-center gap-3">
+                    <label class="inline-flex items-center gap-1 cursor-pointer select-none text-gray-600">
+                        <input type="checkbox" id="hideUnmatchedToggle" class="rounded border-gray-300 text-blue-600">
+                        <span>仅显示匹配</span>
+                    </label>
+                    <button type="button" id="baiduSearchDirectBtn" class="text-blue-600 hover:underline font-semibold cursor-pointer">直达搜百度 &raquo;</button>
+                    <button type="button" id="resetFilterBtn" class="text-gray-500 hover:text-gray-800 cursor-pointer">清除</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主体内容区 -->
+        <main id="mainContent" class="flex-1 bg-[#f3f5f8] space-y-2.5 pb-4">
+            <section class="bg-white px-2.5 sm:px-4 pt-3.5 pb-4 border-b border-gray-200/80">
+                <div id="portalButtonsGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3 mb-4"></div>
+                <div id="miniSitesGrid" class="grid grid-cols-4 gap-y-3.5 gap-x-1 sm:gap-x-3 pt-1"></div>
+            </section>
+
+            <section class="bg-white px-2.5 sm:px-5 py-4 border-y border-gray-200/80">
+                <div id="brandAppsGrid" class="grid grid-cols-5 gap-y-4 gap-x-2 sm:gap-x-4"></div>
+            </section>
+
+            <section class="bg-white border-y border-gray-200/80">
+                <div class="px-3.5 sm:px-4 py-2.5 border-b border-gray-200/90 flex items-center justify-between">
+                    <h2 class="text-[14px] sm:text-[15px] text-gray-500 font-semibold tracking-wide">酷站网址</h2>
+                    <span class="text-[12px] text-gray-400">精选分类 · 点击直达</span>
+                </div>
+                <div id="coolSitesList" class="divide-y divide-gray-100"></div>
+            </section>
+        </main>
+
+        <!-- 页脚 -->
+        <footer class="bg-[#f3f5f8] text-center py-5 px-4 text-xs text-gray-400 border-t border-gray-200/60 space-y-1.5">
+            <p class="text-gray-500 font-semibold tracking-wide">liuhe789导航 · 简约实用的上网主页</p>
+            <p>
+                客服支持：
+                <a href="https://t.me/ws5986789" target="_blank" rel="noopener noreferrer"
+                   class="text-blue-600 hover:underline font-semibold">https://t.me/ws5986789</a>
+            </p>
+            <p class="space-x-3">
+                <button type="button" id="openShareFooterBtn" class="text-blue-600 hover:underline font-semibold cursor-pointer">分享导航与二维码</button>
+                <span>&copy; 2026 <a href="#top" data-internal-home="true" class="text-blue-500 hover:underline font-medium">liuhe789.com</a> 版权所有</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- 右下角快捷悬浮组：分享 + TG客服 -->
+    <div class="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col gap-2.5">
+        <button type="button" id="openShareFloatBtn" aria-label="分享网站"
+                class="flex items-center gap-1.5 bg-white hover:bg-blue-50 text-[#1d6fe8] border border-blue-200 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-full shadow-lg transition cursor-pointer">
+            <span>分享</span>
+        </button>
+        <a href="https://t.me/ws5986789" target="_blank" rel="noopener noreferrer" aria-label="联系TG客服"
+           class="flex items-center gap-1.5 bg-[#229ED9] hover:bg-[#1b8ac0] text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-full shadow-lg transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+            </svg>
+            <span>TG客服</span>
+        </a>
+    </div>
+
+    <!-- 分享弹窗（海报 + 二维码 + 链接复制 + 底部动作栏） -->
+    <div id="shareModal" class="fixed inset-0 bg-black/55 backdrop-blur-[2px] hidden items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+        <div class="w-full max-w-md bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+            <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+                <button type="button" id="closeShareBtn" aria-label="关闭分享弹窗" class="text-gray-500 hover:text-gray-800 text-lg px-1 cursor-pointer">⌄</button>
+                <span class="font-semibold text-sm sm:text-base text-gray-800">分享导航给好友</span>
+                <span class="w-6"></span>
+            </div>
+
+            <div class="p-4 overflow-y-auto space-y-3.5">
+                <div class="share-poster-bg rounded-2xl p-4 text-center shadow-inner">
+                    <div class="text-[#8a2e00] font-bold text-lg sm:text-xl tracking-wide">liuhe789导航</div>
+                    <div class="text-[#9e3a00] text-xs mt-0.5 mb-3">扫码或复制链接直达 · 客服 @ws5986789</div>
+
+                    <div class="bg-white rounded-xl p-3 inline-flex flex-col items-center shadow-md">
+                        <img id="shareQrImg" src="./liuhe789.png" alt="liuhe789 分享二维码"
+                             class="w-40 h-40 object-contain rounded-lg block bg-white">
+                        <span class="text-[11px] text-gray-500 mt-1.5">可使用微信 / 浏览器 / 相机扫码</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-white text-[11px] mt-3.5 pt-2.5 border-t border-white/30">
+                        <div>① 好友扫码</div>
+                        <div>② 打开导航</div>
+                        <div>③ 快速选线</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2">
+                    <input id="shareLinkInput" type="text" readonly value="https://liuhe789.com/"
+                           class="flex-1 bg-transparent text-xs text-gray-700 focus:outline-none truncate">
+                    <button type="button" id="copyShareLinkBtn"
+                            class="bg-[#4285f4] hover:bg-[#3367d6] text-white text-xs font-semibold px-3 py-1.5 rounded-lg shrink-0 cursor-pointer">
+                        复制链接
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 pt-1 text-center text-xs text-gray-600">
+                    <button type="button" id="copyLinkActionBtn" class="flex flex-col items-center gap-1.5 py-2 rounded-xl hover:bg-gray-50 cursor-pointer">
+                        <span class="w-11 h-11 rounded-full bg-[#4f7df3] text-white flex items-center justify-center text-base font-bold">链</span>
+                        <span>复制链接</span>
+                    </button>
+                    <button type="button" id="saveQrActionBtn" class="flex flex-col items-center gap-1.5 py-2 rounded-xl hover:bg-gray-50 cursor-pointer">
+                        <span class="w-11 h-11 rounded-full bg-[#f57c45] text-white flex items-center justify-center text-base font-bold">↓</span>
+                        <span>保存图片</span>
+                    </button>
+                    <button type="button" id="systemShareActionBtn" class="flex flex-col items-center gap-1.5 py-2 rounded-xl hover:bg-gray-50 cursor-pointer">
+                        <span class="w-11 h-11 rounded-full bg-[#38c172] text-white flex items-center justify-center text-base font-bold">↗</span>
+                        <span>系统分享</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastNotice" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-800/90 text-white text-xs sm:text-sm font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+        提示信息
+    </div>
+
+    <script>
+        const SHARE_CONFIG = {
+            title: "liuhe789导航 - liuhe789.com",
+            url: "https://liuhe789.com/",
+            qrImage: "./liuhe789.png"
+        };
+
+        const PORTAL_BUTTONS = [
+            { name: "资讯入口①", url: "https://20.205.124.2:8111/app/#liuhe789" },
+            { name: "资讯入口②", url: "https://38.173.102.182:8141/#liuhe789" },
+            { name: "资讯入口③", url: "https://38.173.102.162:8081/#liuhe789" },
+            { name: "6918导航入口", url: "https://38.173.106.227:8161/#liuhe789" },
+            { name: "线路入口③", url: "https://liuhe789.com/#liuhe789-line3" },
+            { name: "线路入口④", url: "https://liuhe789.com/#liuhe789-line4" },
+            { name: "线路入口⑤", url: "https://liuhe789.com/#liuhe789-line5" },
+            { name: "线路入口⑥", url: "https://liuhe789.com/#liuhe789-line6" },
+            { name: "线路入口⑦", url: "https://liuhe789.com/#liuhe789-line7" },
+            { name: "线路入口⑧", url: "https://liuhe789.com/#liuhe789-line8" },
+            { name: "线路入口⑨", url: "https://liuhe789.com/#liuhe789-line9" },
+            { name: "线路入口⑩", url: "https://liuhe789.com/#liuhe789-line10" }
+        ];
+
+        const MINI_SITES = [
+            { name: "百度", url: "https://www.baidu.com", bg: "#eef4ff", color: "#2932e1", badge: "度" },
+            { name: "天猫", url: "https://www.tmall.com", bg: "#ff0036", color: "#ffffff", badge: "猫" },
+            { name: "搜狐", url: "https://www.sohu.com", bg: "#ffd000", color: "#222222", badge: "狐" },
+            { name: "微博", url: "https://weibo.com", bg: "#ff8200", color: "#ffffff", badge: "微" },
+            { name: "腾讯", url: "https://www.qq.com", bg: "#12b7f5", color: "#ffffff", badge: "腾" },
+            { name: "凤凰", url: "https://www.ifeng.com", bg: "#e52d27", color: "#ffffff", badge: "凤" },
+            { name: "起点", url: "https://www.qidian.com", bg: "#ed4259", color: "#ffffff", badge: "起" },
+            { name: "QQ空间", url: "https://qzone.qq.com", bg: "#ffce00", color: "#1d6fe8", badge: "★" },
+            { name: "网易", url: "https://www.163.com", bg: "#d43c33", color: "#ffffff", badge: "易" },
+            { name: "携程", url: "https://www.ctrip.com", bg: "#2577e3", color: "#ffffff", badge: "携" },
+            { name: "58同城", url: "https://www.58.com", bg: "#ff552e", color: "#ffffff", badge: "58" },
+            { name: "赶集", url: "https://www.ganji.com", bg: "#62b900", color: "#ffffff", badge: "赶" },
+            { name: "百姓网", url: "https://www.baixing.com", bg: "#f4f6f9", color: "#e62129", badge: "百" },
+            { name: "优酷", url: "https://www.youku.com", bg: "#00a0e9", color: "#ffffff", badge: "▶" },
+            { name: "爱奇艺", url: "https://www.iqiyi.com", bg: "#00be06", color: "#ffffff", badge: "奇" },
+            { name: "汽车之家", url: "https://www.autohome.com.cn", bg: "#1a66ff", color: "#ffffff", badge: "车" },
+            { name: "阿里巴巴", url: "https://www.1688.com", bg: "#ff6a00", color: "#ffffff", badge: "阿" },
+            { name: "央视网", url: "https://www.cctv.com", bg: "#f5f5f5", color: "#c8161d", badge: "央" },
+            { name: "东方财富网", url: "https://www.eastmoney.com", bg: "#ff5a00", color: "#ffffff", badge: "财" },
+            { name: "4399", url: "https://www.4399.com", bg: "#ff9900", color: "#ffffff", badge: "43" },
+            { name: "新华网", url: "https://www.xinhuanet.com", bg: "#f0f5ff", color: "#0052cc", badge: "新" },
+            { name: "太平洋", url: "https://www.pconline.com.cn", bg: "#1976d2", color: "#ffffff", badge: "太" }
+        ];
+
+        const BRAND_APPS = [
+            { name: "京东", url: "https://www.jd.com", bg: "#e1251b", color: "#ffffff", label: "京东", sub: "JD.COM" },
+            { name: "苏宁易购", url: "https://www.suning.com", bg: "#ffaa00", color: "#ffffff", label: "苏宁", sub: "易购" },
+            { name: "国美在线", url: "https://www.gome.com.cn", bg: "#e60012", color: "#ffffff", label: "国美", sub: "在线" },
+            { name: "美团网", url: "https://www.meituan.com", bg: "#ffc300", color: "#222222", label: "美团", sub: "meituan" },
+            { name: "饿了么", url: "https://www.ele.me", bg: "#008de1", color: "#ffffff", label: "e", sub: "饿了么" },
+            { name: "聚美优品", url: "https://www.jumei.com", bg: "#ed145b", color: "#ffffff", label: "聚美", sub: "优品" },
+            { name: "淘宝网", url: "https://www.taobao.com", bg: "#ff5000", color: "#ffffff", label: "淘", sub: "淘宝网" },
+            { name: "天猫商城", url: "https://www.tmall.com", bg: "#ff0036", color: "#ffffff", label: "天猫", sub: "TMALL" },
+            { name: "大众点评", url: "https://www.dianping.com", bg: "#ff6633", color: "#ffffff", label: "点评", sub: "大众点评" },
+            { name: "亚马逊", url: "https://www.amazon.cn", bg: "#ffffff", color: "#232f3e", label: "amazon", sub: "亚马逊", border: true },
+            { name: "去哪儿", url: "https://www.qunar.com", bg: "#00afc7", color: "#ffffff", label: "去哪儿", sub: "Qunar" },
+            { name: "唯品会", url: "https://www.vip.com", bg: "#f10180", color: "#ffffff", label: "唯品会", sub: "VIP.COM" },
+            { name: "1号店", url: "https://www.yhd.com", bg: "#ffffff", color: "#e60012", label: "1号店", sub: "YHD", border: true },
+            { name: "当当网", url: "https://www.dangdang.com", bg: "#ffffff", color: "#ff2832", label: "当当网", sub: "dangdang", border: true },
+            { name: "银泰", url: "https://www.yintai.com", bg: "#e5004f", color: "#ffffff", label: "银泰", sub: "YINTAI" }
+        ];
+
+        const COOL_CATEGORIES = [
+            { tag: "直播", moreUrl: "https://www.douyu.com", links: [{ name: "六间房秀场", url: "https://v.6.cn" }, { name: "斗鱼TV", url: "https://www.douyu.com" }, { name: "秀色直播", url: "https://www.xiuse.com" }] },
+            { tag: "视频", moreUrl: "https://www.iqiyi.com", links: [{ name: "爱奇艺高清", url: "https://www.iqiyi.com" }, { name: "优酷网", url: "https://www.youku.com" }, { name: "乐视网", url: "https://www.le.com" }] },
+            { tag: "游戏", moreUrl: "https://www.4399.com", links: [{ name: "4399小游戏", url: "https://www.4399.com" }, { name: "7k7k小游戏", url: "https://www.7k7k.com" }, { name: "2144小游戏", url: "https://www.2144.cn" }] },
+            { tag: "小说", moreUrl: "https://www.qidian.com", links: [{ name: "起点中文", url: "https://www.qidian.com" }, { name: "起点女生", url: "https://www.qdmm.com" }, { name: "纵横中文网", url: "https://www.zongheng.com" }] },
+            { tag: "新闻", moreUrl: "https://news.baidu.com", links: [{ name: "百度新闻", url: "https://news.baidu.com" }, { name: "新浪新闻", url: "https://news.sina.com.cn" }, { name: "搜狐新闻", url: "https://news.sohu.com" }] },
+            { tag: "音乐", moreUrl: "https://music.91q.com", links: [{ name: "百度音乐", url: "https://music.91q.com" }, { name: "一听音乐", url: "https://www.1ting.com" }, { name: "酷狗音乐", url: "https://www.kugou.com" }] },
+            { tag: "军事", moreUrl: "https://military.china.com", links: [{ name: "中华军事", url: "https://military.china.com" }, { name: "凤凰军事", url: "https://mil.ifeng.com" }, { name: "铁血军事", url: "https://www.tiexue.net" }] },
+            { tag: "购物", moreUrl: "https://www.jd.com", links: [{ name: "京东商城", url: "https://www.jd.com" }, { name: "苏宁易购", url: "https://www.suning.com" }, { name: "天猫", url: "https://www.tmall.com" }] },
+            { tag: "网游", moreUrl: "https://wow.blizzard.cn", links: [{ name: "魔兽世界", url: "https://wow.blizzard.cn" }, { name: "征途", url: "https://zt.ztgame.com" }, { name: "梦幻西游", url: "https://xyq.163.com" }] }
+        ];
+
+        function isSafeUrl(rawUrl) {
+            try {
+                const u = new URL(rawUrl);
+                return ["https:", "http:", "tg:"].includes(u.protocol);
+            } catch {
+                return false;
+            }
+        }
+
+        const directLinkAttrs = (url) => `href="${url}" target="_blank" rel="noopener noreferrer"`;
+
+        function renderPortalButtons() {
+            const el = document.getElementById("portalButtonsGrid");
+            el.innerHTML = PORTAL_BUTTONS.filter(b => isSafeUrl(b.url)).map(btn => `
+                <a ${directLinkAttrs(btn.url)} data-nav-name="${btn.name}"
+                   class="nav-searchable-item portal-pill-btn rounded-full py-2 sm:py-2.5 px-2 text-center text-[16px] sm:text-[18px] flex items-center justify-center">
+                    ${btn.name}
+                </a>
+            `).join("");
+        }
+
+        function renderMiniSites() {
+            const el = document.getElementById("miniSitesGrid");
+            el.innerHTML = MINI_SITES.filter(s => isSafeUrl(s.url)).map(site => `
+                <a ${directLinkAttrs(site.url)} data-nav-name="${site.name}"
+                   class="nav-searchable-item flex items-center gap-1.5 sm:gap-2 px-1 py-1 rounded-lg hover:bg-blue-50/70 transition-colors group overflow-hidden">
+                    <span class="w-[19px] h-[19px] sm:w-[21px] sm:h-[21px] rounded-[6px] shrink-0 flex items-center justify-center text-[11px] font-bold"
+                          style="background-color:${site.bg};color:${site.color};border:1px solid rgba(0,0,0,0.06);">${site.badge}</span>
+                    <span class="text-[13px] sm:text-[14px] font-medium text-[#333] group-hover:text-blue-600 truncate">${site.name}</span>
+                </a>
+            `).join("");
+        }
+
+        function renderBrandApps() {
+            const el = document.getElementById("brandAppsGrid");
+            el.innerHTML = BRAND_APPS.filter(a => isSafeUrl(a.url)).map(app => {
+                const borderStyle = app.border ? "border:1px solid #e5e7eb;" : "";
+                const labelSize = app.label.length >= 4 ? "text-[12px] sm:text-[13px]" : "text-[15px] sm:text-[17px]";
+                return `
+                    <a ${directLinkAttrs(app.url)} data-nav-name="${app.name}"
+                       class="nav-searchable-item brand-item flex flex-col items-center justify-center p-1 rounded-xl hover:bg-gray-50 transition-colors group">
+                        <div class="brand-app-icon w-[48px] h-[48px] sm:w-[56px] sm:h-[56px] rounded-[14px] flex flex-col items-center justify-center mb-1.5 select-none overflow-hidden px-1"
+                             style="background-color:${app.bg};color:${app.color};${borderStyle}">
+                            <span class="${labelSize} font-bold leading-tight tracking-tight">${app.label}</span>
+                            <span class="text-[9px] font-medium opacity-85 leading-none mt-0.5 scale-90">${app.sub}</span>
+                        </div>
+                        <span class="text-[12px] sm:text-[13px] font-medium text-[#333] group-hover:text-blue-600 text-center truncate w-full">${app.name}</span>
+                    </a>
+                `;
+            }).join("");
+        }
+
+        function renderCoolCategories() {
+            const el = document.getElementById("coolSitesList");
+            el.innerHTML = COOL_CATEGORIES.map(cat => `
+                <div class="cool-category-row flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-gray-50/80 transition-colors text-[13px] sm:text-[14px]">
+                    <a ${directLinkAttrs(cat.moreUrl)} data-nav-name="${cat.tag}频道"
+                       class="text-[#4a89dc] hover:text-blue-700 font-semibold shrink-0 w-[48px] sm:w-[58px]">[${cat.tag}]</a>
+                    <div class="flex-1 grid grid-cols-3 items-center divide-x divide-gray-200 text-center px-1">
+                        ${cat.links.filter(l => isSafeUrl(l.url)).map(link => `
+                            <a ${directLinkAttrs(link.url)} data-nav-name="${link.name}"
+                               class="nav-searchable-item px-1 text-[#333] font-medium hover:text-blue-600 truncate block py-0.5">${link.name}</a>
+                        `).join("")}
+                    </div>
+                    <a ${directLinkAttrs(cat.moreUrl)} data-nav-name="${cat.tag}更多"
+                       class="text-gray-400 hover:text-blue-600 text-[12px] sm:text-[13px] font-medium shrink-0 ml-2 whitespace-nowrap">更多&gt;</a>
+                </div>
+            `).join("");
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById("toastNotice");
+            toast.textContent = msg;
+            toast.classList.replace("opacity-0", "opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.replace("opacity-100", "opacity-0");
+            }, 2200);
+        }
+
+        function fallbackCopyText(text) {
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    return navigator.clipboard.writeText(text);
+                }
+            } finally {
+                document.body.removeChild(temp);
+            }
+            return Promise.resolve();
+        }
+
+        function drawRoundedRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            if (typeof ctx.roundRect === "function") {
+                ctx.roundRect(x, y, w, h, r);
+            } else {
+                ctx.rect(x, y, w, h);
+            }
+            ctx.closePath();
+        }
+
+        const ShareController = (() => {
+            const modal = document.getElementById("shareModal");
+            const qrImg = document.getElementById("shareQrImg");
+            const linkInput = document.getElementById("shareLinkInput");
+
+            const preloadedQr = new Image();
+            preloadedQr.src = SHARE_CONFIG.qrImage;
+
+            qrImg.addEventListener("error", () => {
+                showToast("二维码图片加载失败，请检查 liuhe789.png");
+            });
+
+            function open() {
+                const activeUrl = location.protocol.startsWith("http") && location.hostname !== "localhost"
+                    ? `${location.origin}${location.pathname}`
+                    : SHARE_CONFIG.url;
+                linkInput.value = activeUrl;
+                if (qrImg && !qrImg.getAttribute("src")) {
+                    qrImg.src = SHARE_CONFIG.qrImage;
+                }
+                modal.classList.replace("hidden", "flex");
+            }
+
+            function close() {
+                modal.classList.replace("flex", "hidden");
+            }
+
+            async function copyLink() {
+                const text = linkInput.value;
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(text);
+                    } else {
+                        await fallbackCopyText(text);
+                    }
+                } catch {
+                    await fallbackCopyText(text);
+                }
+                showToast("已复制分享链接");
+            }
+
+            function renderPosterWithImage(imgEl) {
+                const poster = document.createElement("canvas");
+                poster.width = 720;
+                poster.height = 980;
+                const ctx = poster.getContext("2d");
+
+                const grad = ctx.createLinearGradient(0, 0, 0, 980);
+                grad.addColorStop(0, "#ffe29a");
+                grad.addColorStop(0.35, "#ffbe6b");
+                grad.addColorStop(1, "#ff6b2b");
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, 720, 980);
+
+                ctx.fillStyle = "#8a2e00";
+                ctx.font = "bold 46px sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("liuhe789导航", 360, 120);
+
+                ctx.fillStyle = "#9e3a00";
+                ctx.font = "26px sans-serif";
+                ctx.fillText("扫码或复制链接访问 · 客服 @ws5986789", 360, 172);
+
+                ctx.fillStyle = "#ffffff";
+                drawRoundedRect(ctx, 150, 225, 420, 460, 24);
+                ctx.fill();
+
+                if (imgEl && imgEl.complete && imgEl.naturalWidth > 0) {
+                    const boxSize = 320;
+                    const ratio = Math.min(boxSize / imgEl.naturalWidth, boxSize / imgEl.naturalHeight);
+                    const drawW = imgEl.naturalWidth * ratio;
+                    const drawH = imgEl.naturalHeight * ratio;
+                    const drawX = 200 + (boxSize - drawW) / 2;
+                    const drawY = 255 + (boxSize - drawH) / 2;
+                    ctx.drawImage(imgEl, drawX, drawY, drawW, drawH);
+                }
+
+                ctx.fillStyle = "#6b7280";
+                ctx.font = "24px sans-serif";
+                ctx.fillText(linkInput.value, 360, 645);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "28px sans-serif";
+                ctx.fillText("① 好友扫码   →   ② 打开导航   →   ③ 快速选线", 360, 810);
+
+                const a = document.createElement("a");
+                a.download = "liuhe789-share.png";
+                a.href = poster.toDataURL("image/png");
+                a.click();
+                showToast("海报图片已保存");
+            }
+
+            function savePosterImage() {
+                if (preloadedQr.complete && preloadedQr.naturalWidth > 0) {
+                    try {
+                        renderPosterWithImage(preloadedQr);
+                        return;
+                    } catch {
+                        showToast("当前环境限制导出，请直接长按保存二维码");
+                        return;
+                    }
+                }
+                const tempImg = new Image();
+                tempImg.onload = () => {
+                    try {
+                        renderPosterWithImage(tempImg);
+                    } catch {
+                        showToast("当前环境限制导出，请直接长按保存二维码");
+                    }
+                };
+                tempImg.onerror = () => showToast("二维码图片加载失败，请稍后重试");
+                tempImg.src = SHARE_CONFIG.qrImage;
+            }
+
+            async function systemShare() {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: SHARE_CONFIG.title, url: linkInput.value });
+                        return;
+                    } catch {}
+                }
+                copyLink();
+            }
+
+            ["openShareHeaderBtn", "openShareFooterBtn", "openShareFloatBtn"].forEach(id => {
+                document.getElementById(id).addEventListener("click", open);
+            });
+            document.getElementById("closeShareBtn").addEventListener("click", close);
+            document.getElementById("copyShareLinkBtn").addEventListener("click", copyLink);
+            document.getElementById("copyLinkActionBtn").addEventListener("click", copyLink);
+            document.getElementById("saveQrActionBtn").addEventListener("click", savePosterImage);
+            document.getElementById("systemShareActionBtn").addEventListener("click", systemShare);
+            modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+
+            return { open, close };
+        })();
+
+        function initSearchFeature() {
+            const form = document.getElementById("searchForm");
+            const input = document.getElementById("searchInput");
+            const clearBtn = document.getElementById("clearSearchBtn");
+            const statusBar = document.getElementById("filterStatusBar");
+            const statusText = document.getElementById("filterStatusText");
+            const hideToggle = document.getElementById("hideUnmatchedToggle");
+            const baiduBtn = document.getElementById("baiduSearchDirectBtn");
+            const resetBtn = document.getElementById("resetFilterBtn");
+            const items = Array.from(document.querySelectorAll(".nav-searchable-item")).map(el => ({
+                el,
+                name: (el.getAttribute("data-nav-name") || el.textContent).toLowerCase()
+            }));
+
+            function applyFilter() {
+                const raw = input.value.trim();
+                const key = raw.toLowerCase();
+                const hideUnmatched = hideToggle.checked && Boolean(key);
+                let matchCount = 0;
+
+                items.forEach(({ el, name }) => {
+                    el.classList.remove("search-highlight", "filter-hidden");
+                    if (!key) return;
+                    if (name.includes(key)) {
+                        el.classList.add("search-highlight");
+                        matchCount++;
+                    } else if (hideUnmatched) {
+                        el.classList.add("filter-hidden");
+                    }
+                });
+
+                clearBtn.classList.toggle("hidden", !key);
+                statusBar.classList.toggle("hidden", !key);
+                if (!key) {
+                    hideToggle.checked = false;
+                    return;
+                }
+                statusText.textContent = matchCount > 0 ? `匹配到 ${matchCount} 个入口/站点` : `站内暂未收录「${raw}」`;
+            }
+
+            input.addEventListener("input", applyFilter);
+            hideToggle.addEventListener("change", applyFilter);
+            clearBtn.addEventListener("click", () => { input.value = ""; applyFilter(); input.focus(); });
+            resetBtn.addEventListener("click", () => { input.value = ""; applyFilter(); });
+
+            const openBaidu = () => {
+                const kw = input.value.trim();
+                if (!kw) return showToast("请先输入搜索关键词");
+                applyFilter();
+                const baiduUrl = `https://www.baidu.com/s?wd=${encodeURIComponent(kw)}`;
+                window.open(baiduUrl, "_blank", "noopener,noreferrer");
+            };
+
+            baiduBtn.addEventListener("click", openBaidu);
+            form.addEventListener("submit", (e) => { e.preventDefault(); openBaidu(); });
+
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "/" && document.activeElement !== input) {
+                    e.preventDefault();
+                    input.focus();
+                } else if (e.key === "Escape") {
+                    ShareController.close();
+                    if (document.activeElement === input) { input.value = ""; applyFilter(); }
+                }
+            });
+        }
+
+        document.addEventListener("click", (e) => {
+            const homeLink = e.target.closest("[data-internal-home]");
+            if (homeLink) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderPortalButtons();
+            renderMiniSites();
+            renderBrandApps();
+            renderCoolCategories();
+            initSearchFeature();
+        });
+    </script>
+</body>
+</html>
